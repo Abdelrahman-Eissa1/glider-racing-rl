@@ -37,10 +37,23 @@ python code/qlearn.py --seed 0                 # model-free agent, about 1 min
 python code/experiments.py planner             # all runs of the report, about 8 min on 4 cores
 python code/experiments.py qlearning           # about 12 min on 4 cores
 python code/analyse.py                         # behaviour of the final agent
+python code/tables.py                          # rows of the ablation table
 python code/plots.py                           # figures
 
 cd <kit> && python evaluate_agent.py <repo>/agent/agent.py --seeds 0-999
 ```
+
+On Windows (PowerShell), from the folder of this repository:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+$env:MACCREADY_KIT = "C:\path\to\maccready_race_kit_0.5.0"
+Push-Location $env:MACCREADY_KIT; pip install -r requirements.txt; Pop-Location
+pip install -r code\requirements.txt
+```
+
+The `python` commands above then work unchanged. Running an experiment part again replaces its old rows in `logs/`.
 
 Training uses seeds >= 1 000 000 only. Design choices were made on courses 2 000 000 - 2 000 999; courses 0-999 are
 only used to report results.

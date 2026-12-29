@@ -199,7 +199,8 @@ pip install -r code/requirements.txt         # numba, matplotlib
 python code/train.py --seed 0                # final agent, about 20 s
 python code/experiments.py planner           # planner rows and curves
 python code/experiments.py qlearning         # Q-learning rows and curves
-python code/analyse.py && python code/plots.py
+python code/analyse.py                       # numbers of the analysis
+python code/tables.py && python code/plots.py
 cd $MACCREADY_KIT
 python evaluate_agent.py /path/to/agent/agent.py --seeds 0-999
 \end{verbatim}
@@ -224,12 +225,11 @@ amount of data). The scores of Table~\ref{tab:ablation} are in \texttt{logs/fina
 \appendix
 \section{Contribution statement}
 \begin{itemize}
-  \item Abdelrahman Eissa: the only team member, responsible for the whole submission. The work was done with an AI
-  assistant, as stated below.
+  \item Abdelrahman Eissa: the only team member, responsible for the whole submission. The code, experiments and
+  report draft were made with an AI assistant, as stated below.
 \end{itemize}
 
 \section{AI statement}
-I used an AI assistant for this project. It wrote the code, ran the experiments and drafted the report. Its results were
-checked with the kit's own evaluator and by repeating the experiments with five seeds.
+An AI assistant wrote the code, ran the experiments and drafted the report.
 
 \end{document}

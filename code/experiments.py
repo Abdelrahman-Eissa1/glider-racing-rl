@@ -65,6 +65,16 @@ def run(job):
     return name, seed, curve, row
 
 
+def drop_old_rows(path, part):
+    """A part replaces its own earlier rows, so it can be run again."""
+    if path.exists():
+        with open(path, newline="") as f:
+            rows = list(csv.reader(f))
+        keep = [r for r in rows[1:] if r[0].startswith("planner") != (part == "planner")]
+        with open(path, "w", newline="") as f:
+            csv.writer(f).writerows(rows[:1] + keep)
+
+
 def append(path, header, rows):
     new = not path.exists()
     with open(path, "a", newline="") as f:
@@ -85,6 +95,8 @@ if __name__ == "__main__":
     else:
         jobs = [("q", n, s, 0, kw) for n, kw in QL.items() for s in SEEDS]
     LOGS.mkdir(exist_ok=True)
+    for f in ("training.csv", "final.csv"):
+        drop_old_rows(LOGS / f, a.part)
     with Pool(a.procs, maxtasksperchild=1) as p:
         for name, seed, curve, row in p.imap_unordered(run, jobs, chunksize=1):
             append(LOGS / "training.csv", ["run", "seed", "step", "wall_s", "score"],

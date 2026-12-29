@@ -85,4 +85,3 @@ if __name__ == "__main__":
         f(*ax)
         fig.tight_layout()
         fig.savefig(ROOT / "report" / f"{name}.pdf")
-        fig.savefig(f"/tmp/{name}.png", dpi=130)

@@ -14,8 +14,8 @@ CEILING = 1799.9
 
 class Agent:
     def __init__(self, path=Path(__file__).resolve().parent / "plan.npz"):
-        z = np.load(path)
-        self.p = {k: z[k].astype(np.float64) if z[k].ndim < 2 else z[k] for k in z.files}
+        with np.load(path) as z:
+            self.p = {k: z[k].astype(np.float64) if z[k].ndim < 2 else z[k] for k in z.files}
         self.nm = self.p["Adv"].shape[2]
         self.reset()
 
