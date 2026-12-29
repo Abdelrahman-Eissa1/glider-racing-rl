@@ -103,7 +103,8 @@ validation courses, 988.6, so the model leaves out little that matters.
 $0.2\to0.002$ (both decay geometrically), $Q_0=0$. Updates run backwards at the end of a flight. The $n$-step return is
 cut at the next exploratory action and bootstraps there from $\max_a Q$, as in Watkins's Q($\lambda$), so exploratory
 mistakes are not charged to earlier decisions. Half of the flights use random starts. The budget is 12 million
-decisions, about 65\,s on one core. I wrote both agents in Python with numpy, using numba to compile the planner.
+decisions, about 65\,s on one core. Both agents are implemented from scratch
+in Python with numpy; numba compiles the planner.
 No RL library is used.
 
 \section{Experiments}\label{sec:experiments}
