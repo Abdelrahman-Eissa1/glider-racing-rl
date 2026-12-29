@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*_agent.log
+*_scores.csv
+*.aux
+*.log
+*.out
+.venv/

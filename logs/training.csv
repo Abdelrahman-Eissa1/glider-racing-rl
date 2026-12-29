@@ -1,0 +1,461 @@
+run,seed,step,wall_s,score
+planner,2,3343828,72.9775,988.3935
+planner,3,3336008,73.2018,988.6356
+planner,1,3362885,73.8,988.496
+planner,0,3409848,75.4635,988.6067
+planner,0,844236,26.1984,988.591
+planner,1,844976,27.2891,989.5281
+planner,2,843104,28.6111,988.6093
+planner,0,208586,8.2073,988.8939
+planner,4,849592,25.3394,988.0466
+planner,3,827961,25.6161,988.9644
+planner,1,212482,6.7274,988.2658
+planner,2,203069,6.7855,988.3167
+planner,3,211411,6.7633,988.493
+planner,4,213412,6.0616,988.0976
+planner,4,3394300,85.9717,988.6513
+planner,0,64940,3.3214,987.8908
+planner,1,65286,3.3364,987.9617
+planner,2,59691,2.8536,988.2726
+planner,0,21606,1.9182,987.9143
+planner,3,64827,3.6251,988.6966
+planner,4,65041,3.1744,988.8052
+planner,1,20279,1.3369,986.8153
+planner,2,22017,1.4836,988.9948
+planner,3,22527,1.3532,988.9164
+planner,4,20802,1.3166,987.5672
+planner,0,6529,1.1995,989.6757
+planner,1,6270,1.0568,988.8417
+planner,2,8219,1.2823,988.9665
+planner,3,7372,1.1271,987.8743
+planner,4,5687,0.9333,987.1392
+"planner, no height profile",1,844976,26.1013,969.8077
+"planner, no height profile",0,844236,25.7282,969.9863
+"planner, no height profile",2,843104,26.5988,970.5091
+"planner, no height profile",3,827961,28.0612,971.1323
+"planner, readings taken as truth",0,844236,25.6376,984.2108
+"planner, no height profile",4,849592,26.1316,970.3602
+"planner, readings taken as truth",1,844976,26.4613,984.0446
+"planner, readings taken as truth",2,843104,26.7211,983.2016
+"planner, only speed 0",0,844236,26.1144,929.0665
+"planner, readings taken as truth",3,827961,25.9564,983.5883
+"planner, readings taken as truth",4,849592,27.4893,984.5833
+"planner, only speed 0",1,844976,27.77,929.2725
+"planner, only speed 0",2,843104,24.7686,929.6526
+"planner, only speed 0",3,827961,25.08,929.631
+"planner, only speed 0",4,849592,26.6583,928.8362
+"planner, only speed 2",0,844236,26.1937,916.6766
+"planner, only speed 2",1,844976,29.4109,916.9115
+"planner, only speed 2",3,827961,27.2769,916.8952
+"planner, only speed 2",2,843104,26.1898,916.8309
+"planner, only speed 2",4,849592,27.3666,916.753
+"planner, T0 = 0.7 h",3,827961,25.6474,987.5749
+"planner, T0 = 0.7 h",0,844236,26.3485,987.2735
+"planner, T0 = 0.7 h",1,844976,26.9639,988.4918
+"planner, T0 = 0.7 h",2,843104,28.5626,987.7356
+"planner, T0 = 0.7 h",4,849592,24.8302,987.4923
+"planner, T0 = 1.5 h",1,844976,25.4742,986.8402
+"planner, T0 = 1.5 h",0,844236,26.7491,986.7803
+"planner, T0 = 1.5 h",2,843104,26.7599,986.9557
+"planner, T0 = 1.5 h",3,827961,15.953,987.2979
+"planner, T0 = 1.5 h",4,849592,15.9763,987.0059
+Q-learning,0,1200040,6.3424,785.5563
+Q-learning,0,2400067,12.3244,915.5688
+Q-learning,0,3600057,18.2137,944.0779
+Q-learning,0,4800079,24.0501,950.8296
+Q-learning,0,6000163,31.3556,957.1284
+Q-learning,0,7200089,37.596,960.1347
+Q-learning,0,8400070,43.6568,961.657
+Q-learning,0,9600077,49.5609,966.1412
+Q-learning,0,10800131,55.493,965.8036
+Q-learning,0,12000046,61.432,964.9155
+Q-learning,1,1200012,10.3044,763.3647
+Q-learning,1,2400005,17.1436,934.0141
+Q-learning,1,3600086,23.0678,946.8316
+Q-learning,1,4800070,28.979,941.3842
+Q-learning,1,6000021,34.8828,962.1239
+Q-learning,1,7200123,40.7448,964.5618
+Q-learning,1,8400013,46.6571,964.1911
+Q-learning,1,9600121,52.6082,964.2945
+Q-learning,1,10800126,58.9912,965.0733
+Q-learning,1,12000077,64.8194,965.1528
+Q-learning,2,1200076,9.366,683.8254
+Q-learning,2,2400002,16.1134,944.7102
+Q-learning,2,3600009,22.081,951.6238
+Q-learning,2,4800072,28.0534,954.5061
+Q-learning,2,6000104,33.9092,958.0536
+Q-learning,2,7200150,41.1583,954.4744
+Q-learning,2,8400062,47.8845,965.4724
+Q-learning,2,9600011,54.77,964.5615
+Q-learning,2,10800142,60.8137,964.7235
+Q-learning,2,12000123,66.7704,965.2305
+Q-learning,3,1200105,10.2332,752.9651
+Q-learning,3,2400027,17.1342,899.5933
+Q-learning,3,3600105,23.2779,948.4473
+Q-learning,3,4800045,29.6167,953.7589
+Q-learning,3,6000082,35.8216,967.3864
+Q-learning,3,7200085,42.5082,958.2699
+Q-learning,3,8400076,50.5191,965.0429
+Q-learning,3,9600096,56.323,969.716
+Q-learning,3,10800035,62.178,970.0839
+Q-learning,3,12000055,68.1604,969.8189
+Q-learning,4,1200042,6.4991,714.5562
+Q-learning,4,2400113,12.5908,938.3064
+Q-learning,4,3600004,18.4717,944.3046
+Q-learning,4,4800034,24.2817,948.5898
+Q-learning,4,6000078,30.1463,960.3091
+Q-learning,4,7200057,35.9199,965.6215
+Q-learning,4,8400130,41.7264,966.6413
+Q-learning,4,9600099,47.6261,969.3914
+Q-learning,4,10800194,53.4501,963.1985
+Q-learning,4,12000004,59.2191,966.3583
+"Q-learning, 1-step",0,1200005,6.3338,876.2376
+"Q-learning, 1-step",0,2400038,12.3988,885.2751
+"Q-learning, 1-step",0,3600032,18.1497,925.6702
+"Q-learning, 1-step",0,4800164,23.9131,931.4171
+"Q-learning, 1-step",0,6000115,29.6665,939.0169
+"Q-learning, 1-step",0,7200000,35.4316,952.6291
+"Q-learning, 1-step",0,8400116,41.2229,955.0407
+"Q-learning, 1-step",0,9600000,47.0151,956.3356
+"Q-learning, 1-step",0,10800006,52.7145,951.8833
+"Q-learning, 1-step",0,12000098,58.4969,945.7552
+"Q-learning, 1-step",1,1200129,6.1809,857.4553
+"Q-learning, 1-step",1,2400115,12.1135,926.9185
+"Q-learning, 1-step",1,3600131,17.9225,924.1345
+"Q-learning, 1-step",1,4800087,23.8246,932.8998
+"Q-learning, 1-step",1,6000065,29.5314,951.3917
+"Q-learning, 1-step",1,7200104,35.552,947.6689
+"Q-learning, 1-step",1,8400021,41.3324,952.761
+"Q-learning, 1-step",1,9600057,47.0464,957.9142
+"Q-learning, 1-step",1,10800003,52.8837,949.2416
+"Q-learning, 1-step",1,12000112,58.5252,955.3193
+"Q-learning, 1-step",2,1200114,6.2943,858.4341
+"Q-learning, 1-step",2,2400083,12.8743,929.444
+"Q-learning, 1-step",2,3600016,18.7254,935.4039
+"Q-learning, 1-step",2,4800064,24.6376,935.0764
+"Q-learning, 1-step",2,6000006,30.3976,953.9855
+"Q-learning, 1-step",2,7200144,36.2301,951.0573
+"Q-learning, 1-step",2,8400056,42.0814,950.55
+"Q-learning, 1-step",2,9600037,47.7498,952.6787
+"Q-learning, 1-step",2,10800093,53.5147,950.8969
+"Q-learning, 1-step",2,12000122,59.2485,959.637
+"Q-learning, 1-step",3,1200077,6.0242,888.791
+"Q-learning, 1-step",3,2400002,11.8928,911.8213
+"Q-learning, 1-step",3,3600103,17.6536,934.8027
+"Q-learning, 1-step",3,4800143,23.4029,923.522
+"Q-learning, 1-step",3,6000093,29.1139,939.9982
+"Q-learning, 1-step",3,7200096,34.9439,944.7225
+"Q-learning, 1-step",3,8400115,40.7023,946.0592
+"Q-learning, 1-step",3,9600069,46.413,961.1387
+"Q-learning, 1-step",3,10800009,52.0491,955.7207
+"Q-learning, 1-step",3,12000042,57.6889,954.7304
+"Q-learning, 1-step",4,1200125,6.0738,893.6145
+"Q-learning, 1-step",4,2400008,12.0532,924.6863
+"Q-learning, 1-step",4,3600107,17.8367,922.8475
+"Q-learning, 1-step",4,4800160,23.5308,935.8591
+"Q-learning, 1-step",4,6000088,29.1929,938.7027
+"Q-learning, 1-step",4,7200058,34.9869,944.1627
+"Q-learning, 1-step",4,8400163,40.65,945.3799
+"Q-learning, 1-step",4,9600055,46.2871,955.9177
+"Q-learning, 1-step",4,10800041,51.9821,956.7209
+"Q-learning, 1-step",4,12000160,57.697,961.0313
+"Q-learning, 8-step",0,1200013,7.21,200.7793
+"Q-learning, 8-step",0,2400067,14.6987,353.0214
+"Q-learning, 8-step",0,3600039,21.606,467.8264
+"Q-learning, 8-step",0,4800070,28.3664,626.1698
+"Q-learning, 8-step",0,6000063,35.1518,660.0373
+"Q-learning, 8-step",0,7200042,41.8087,727.6611
+"Q-learning, 8-step",0,8400019,48.3927,684.4069
+"Q-learning, 8-step",0,9600043,54.9941,608.7275
+"Q-learning, 8-step",0,10800110,61.6682,758.6499
+"Q-learning, 8-step",0,12000088,70.5433,751.9544
+"Q-learning, 8-step",1,1200063,7.2175,235.0251
+"Q-learning, 8-step",1,2400005,14.5279,268.5382
+"Q-learning, 8-step",1,3600058,21.5886,453.3691
+"Q-learning, 8-step",1,4800150,28.3562,612.6665
+"Q-learning, 8-step",1,6000059,35.1139,587.9691
+"Q-learning, 8-step",1,7200145,41.6948,678.9814
+"Q-learning, 8-step",1,8400056,48.2212,731.3424
+"Q-learning, 8-step",1,9600083,54.7555,773.1851
+"Q-learning, 8-step",1,10800016,61.7139,764.6011
+"Q-learning, 8-step",1,12000012,69.3872,762.0037
+"Q-learning, default reward, gamma 0.99",0,1200002,5.5651,848.2498
+"Q-learning, default reward, gamma 0.99",0,2400062,10.5785,890.8317
+"Q-learning, default reward, gamma 0.99",0,3600101,15.6352,843.3363
+"Q-learning, default reward, gamma 0.99",0,4800101,20.6,892.6108
+"Q-learning, default reward, gamma 0.99",0,6000166,25.4467,886.9175
+"Q-learning, default reward, gamma 0.99",0,7200028,30.2957,897.5536
+"Q-learning, default reward, gamma 0.99",0,8400163,35.087,904.2943
+"Q-learning, default reward, gamma 0.99",0,9600111,39.9024,900.9445
+"Q-learning, default reward, gamma 0.99",0,10800167,44.7127,906.6712
+"Q-learning, default reward, gamma 0.99",0,12000057,49.4887,905.0856
+"Q-learning, 8-step",2,1200022,7.2165,181.3742
+"Q-learning, 8-step",2,2400017,15.2739,356.8042
+"Q-learning, 8-step",2,3600047,22.9239,583.0453
+"Q-learning, 8-step",2,4800046,29.5094,622.8381
+"Q-learning, 8-step",2,6000135,36.1626,731.4839
+"Q-learning, 8-step",2,7200070,42.6047,660.0773
+"Q-learning, 8-step",2,8400039,49.0655,765.9701
+"Q-learning, 8-step",2,9600046,55.4354,793.5112
+"Q-learning, 8-step",2,10800132,61.776,811.1628
+"Q-learning, 8-step",2,12000117,68.2355,817.9504
+"Q-learning, 8-step",3,1200030,7.3633,247.2506
+"Q-learning, 8-step",3,2400154,15.1964,517.9529
+"Q-learning, 8-step",3,3600031,22.2962,213.654
+"Q-learning, 8-step",3,4800024,29.6624,229.209
+"Q-learning, 8-step",3,6000001,36.9458,241.7098
+"Q-learning, 8-step",3,7200049,43.9122,448.4188
+"Q-learning, 8-step",3,8400055,50.6688,385.391
+"Q-learning, 8-step",3,9600014,57.8801,505.1436
+"Q-learning, 8-step",3,10800022,64.7146,550.741
+"Q-learning, 8-step",3,12000021,71.4037,547.2087
+"Q-learning, 8-step",4,1200013,7.1395,182.7689
+"Q-learning, 8-step",4,2400106,14.3556,509.2923
+"Q-learning, 8-step",4,3600041,21.4672,238.098
+"Q-learning, 8-step",4,4800029,28.7876,266.4015
+"Q-learning, 8-step",4,6000042,35.8175,409.2276
+"Q-learning, 8-step",4,7200129,42.7101,391.5438
+"Q-learning, 8-step",4,8400038,49.5784,373.336
+"Q-learning, 8-step",4,9600011,56.5223,480.6138
+"Q-learning, 8-step",4,10800004,63.2588,441.6969
+"Q-learning, 8-step",4,12000008,69.9591,468.3053
+"Q-learning, default reward, gamma 0.99",1,1200109,5.2188,833.1878
+"Q-learning, default reward, gamma 0.99",1,2400003,10.1519,885.1517
+"Q-learning, default reward, gamma 0.99",1,3600075,14.9899,893.5872
+"Q-learning, default reward, gamma 0.99",1,4800154,19.8111,895.7858
+"Q-learning, default reward, gamma 0.99",1,6000078,24.5799,890.9207
+"Q-learning, default reward, gamma 0.99",1,7200231,29.5051,907.2218
+"Q-learning, default reward, gamma 0.99",1,8400070,34.4338,903.3676
+"Q-learning, default reward, gamma 0.99",1,9600177,39.6351,902.7886
+"Q-learning, default reward, gamma 0.99",1,10800007,44.6311,903.4509
+"Q-learning, default reward, gamma 0.99",1,12000056,49.7639,902.4577
+"Q-learning, default reward, gamma 0.99",2,1200059,5.0692,865.2977
+"Q-learning, default reward, gamma 0.99",2,2400163,10.055,866.2359
+"Q-learning, default reward, gamma 0.99",2,3600080,14.9677,892.046
+"Q-learning, default reward, gamma 0.99",2,4800181,19.8885,877.8734
+"Q-learning, default reward, gamma 0.99",2,6000088,24.7976,873.1692
+"Q-learning, default reward, gamma 0.99",2,7200101,29.653,894.09
+"Q-learning, default reward, gamma 0.99",2,8400231,34.5109,897.3255
+"Q-learning, default reward, gamma 0.99",2,9600070,39.5369,901.244
+"Q-learning, default reward, gamma 0.99",2,10800049,44.7907,901.5266
+"Q-learning, default reward, gamma 0.99",2,12000036,51.5408,899.4701
+"Q-learning, default reward, gamma 0.99",3,1200094,5.2778,847.6726
+"Q-learning, default reward, gamma 0.99",3,2400057,10.2743,888.8049
+"Q-learning, default reward, gamma 0.99",3,3600018,15.2491,887.5159
+"Q-learning, default reward, gamma 0.99",3,4800008,20.1948,878.6258
+"Q-learning, default reward, gamma 0.99",3,6000009,25.1683,896.8467
+"Q-learning, default reward, gamma 0.99",3,7200125,30.1671,899.1212
+"Q-learning, default reward, gamma 0.99",3,8400089,35.5632,892.8755
+"Q-learning, default reward, gamma 0.99",3,9600018,42.3762,892.4549
+"Q-learning, default reward, gamma 0.99",3,10800162,47.8468,903.1615
+"Q-learning, default reward, gamma 0.99",3,12000232,52.8813,902.6454
+"Q-learning, default reward, gamma 0.99",4,1200089,5.2214,821.0325
+"Q-learning, default reward, gamma 0.99",4,2400095,10.467,896.7553
+"Q-learning, default reward, gamma 0.99",4,3600004,15.4328,892.689
+"Q-learning, default reward, gamma 0.99",4,4800145,20.67,895.396
+"Q-learning, default reward, gamma 0.99",4,6000055,26.1182,899.9662
+"Q-learning, default reward, gamma 0.99",4,7200006,31.5388,899.8199
+"Q-learning, default reward, gamma 0.99",4,8400172,36.4577,893.7534
+"Q-learning, default reward, gamma 0.99",4,9600086,41.4072,900.2524
+"Q-learning, default reward, gamma 0.99",4,10800062,46.278,900.9356
+"Q-learning, default reward, gamma 0.99",4,12000140,51.3898,900.7982
+"Q-learning, default reward, gamma 1",0,1200000,5.4082,755.9899
+"Q-learning, default reward, gamma 1",0,2400063,10.9254,904.6998
+"Q-learning, default reward, gamma 1",0,3600099,15.9777,902.3271
+"Q-learning, default reward, gamma 1",0,4800086,21.1387,921.2606
+"Q-learning, default reward, gamma 1",0,6000054,26.0193,923.4655
+"Q-learning, default reward, gamma 1",0,7200028,31.368,919.0955
+"Q-learning, default reward, gamma 1",0,8400067,36.3119,938.795
+"Q-learning, default reward, gamma 1",0,9600038,41.1778,933.1896
+"Q-learning, default reward, gamma 1",0,10800215,46.0304,938.7027
+"Q-learning, default reward, gamma 1",0,12000182,50.8574,937.5653
+"Q-learning, default reward, gamma 1",1,1200091,5.2452,770.675
+"Q-learning, default reward, gamma 1",1,2400095,10.2034,889.8507
+"Q-learning, default reward, gamma 1",1,3600062,15.1849,902.4651
+"Q-learning, default reward, gamma 1",1,4800014,20.116,902.5086
+"Q-learning, default reward, gamma 1",1,6000193,24.9908,922.371
+"Q-learning, default reward, gamma 1",1,7200071,29.9259,927.0884
+"Q-learning, default reward, gamma 1",1,8400137,34.8252,929.2801
+"Q-learning, default reward, gamma 1",1,9600039,39.7141,933.7327
+"Q-learning, default reward, gamma 1",1,10800093,44.5606,935.7608
+"Q-learning, default reward, gamma 1",1,12000011,49.3882,936.6694
+"Q-learning, default reward, gamma 1",2,1200057,5.2793,720.0557
+"Q-learning, default reward, gamma 1",2,2400016,10.5542,907.1214
+"Q-learning, default reward, gamma 1",2,3600099,15.6522,917.6747
+"Q-learning, default reward, gamma 1",2,4800163,21.571,918.16
+"Q-learning, default reward, gamma 1",2,6000104,26.5247,917.8811
+"Q-learning, default reward, gamma 1",2,7200164,31.4549,924.1211
+"Q-learning, default reward, gamma 1",2,8400089,36.3314,926.2295
+"Q-learning, default reward, gamma 1",2,9600141,41.2365,934.0307
+"Q-learning, default reward, gamma 1",2,10800137,46.0631,930.2201
+"Q-learning, default reward, gamma 1",2,12000191,50.9174,931.6441
+"Q-learning, default reward, gamma 1",3,1200037,6.4635,799.3234
+"Q-learning, default reward, gamma 1",3,2400144,11.6194,905.8594
+"Q-learning, default reward, gamma 1",3,3600173,16.7689,896.5831
+"Q-learning, default reward, gamma 1",3,4800029,21.7309,906.2685
+"Q-learning, default reward, gamma 1",3,6000126,26.6285,925.5308
+"Q-learning, default reward, gamma 1",3,7200006,31.4876,930.6564
+"Q-learning, default reward, gamma 1",3,8400115,36.3477,931.4966
+"Q-learning, default reward, gamma 1",3,9600087,41.3512,927.7846
+"Q-learning, default reward, gamma 1",3,10800103,46.4531,935.8126
+"Q-learning, default reward, gamma 1",3,12000001,51.6664,933.0407
+"Q-learning, default reward, gamma 1",4,1200040,5.2329,860.7454
+"Q-learning, default reward, gamma 1",4,2400093,10.3282,901.8996
+"Q-learning, default reward, gamma 1",4,3600132,15.4187,899.4696
+"Q-learning, default reward, gamma 1",4,4800015,22.1094,904.6201
+"Q-learning, default reward, gamma 1",4,6000061,29.2905,921.5051
+"Q-learning, default reward, gamma 1",4,7200045,34.3115,931.9077
+"Q-learning, default reward, gamma 1",4,8400015,39.6442,929.0743
+"Q-learning, default reward, gamma 1",4,9600004,44.7755,933.9492
+"Q-learning, default reward, gamma 1",4,10800059,49.934,926.4399
+"Q-learning, default reward, gamma 1",4,12000181,54.9861,931.3993
+"Q-learning, gamma 0.99",0,1200008,6.1215,633.6208
+"Q-learning, gamma 0.99",0,2400122,12.1383,930.3586
+"Q-learning, gamma 0.99",0,3600015,18.2439,908.9414
+"Q-learning, gamma 0.99",0,4800125,24.215,937.2203
+"Q-learning, gamma 0.99",0,6000014,30.1886,956.056
+"Q-learning, gamma 0.99",0,7200110,36.0621,960.2086
+"Q-learning, gamma 0.99",0,8400024,41.9837,962.2813
+"Q-learning, gamma 0.99",0,9600133,48.087,964.2056
+"Q-learning, gamma 0.99",0,10800034,54.0487,965.5668
+"Q-learning, gamma 0.99",0,12000140,60.1004,965.4733
+"Q-learning, gamma 0.99",1,1200021,6.7485,611.9456
+"Q-learning, gamma 0.99",1,2400091,12.9105,924.933
+"Q-learning, gamma 0.99",1,3600028,19.0822,940.322
+"Q-learning, gamma 0.99",1,4800077,25.0467,940.0022
+"Q-learning, gamma 0.99",1,6000010,31.0311,946.8465
+"Q-learning, gamma 0.99",1,7200079,37.8082,957.7583
+"Q-learning, gamma 0.99",1,8400086,44.6409,956.5475
+"Q-learning, gamma 0.99",1,9600029,50.59,964.0082
+"Q-learning, gamma 0.99",1,10800110,56.4899,955.2256
+"Q-learning, gamma 0.99",1,12000003,62.2737,959.6483
+"Q-learning, gamma 0.99",2,1200055,6.6749,643.1525
+"Q-learning, gamma 0.99",2,2400013,13.3987,922.9689
+"Q-learning, gamma 0.99",2,3600037,19.3472,943.2887
+"Q-learning, gamma 0.99",2,4800053,25.2493,951.8036
+"Q-learning, gamma 0.99",2,6000027,31.1357,950.0762
+"Q-learning, gamma 0.99",2,7200059,37.1062,955.4632
+"Q-learning, gamma 0.99",2,8400172,42.9383,947.8576
+"Q-learning, gamma 0.99",2,9600027,48.729,961.7349
+"Q-learning, gamma 0.99",2,10800036,54.4637,963.9012
+"Q-learning, gamma 0.99",2,12000066,60.2566,963.5125
+"Q-learning, gamma 0.99",3,1200003,6.3294,649.4685
+"Q-learning, gamma 0.99",3,2400037,12.3877,905.3884
+"Q-learning, gamma 0.99",3,3600106,18.3268,925.1162
+"Q-learning, gamma 0.99",3,4800084,24.2684,950.6077
+"Q-learning, gamma 0.99",3,6000169,30.1546,948.7578
+"Q-learning, gamma 0.99",3,7200111,36.0131,940.7839
+"Q-learning, gamma 0.99",3,8400072,41.8934,952.5627
+"Q-learning, gamma 0.99",3,9600048,47.7323,951.4604
+"Q-learning, gamma 0.99",3,10800078,53.6292,957.4507
+"Q-learning, gamma 0.99",3,12000029,59.6098,956.2285
+"Q-learning, gamma 0.99",4,1200022,6.2036,655.6554
+"Q-learning, gamma 0.99",4,2400098,12.2576,923.2265
+"Q-learning, gamma 0.99",4,3600160,18.2403,939.9243
+"Q-learning, gamma 0.99",4,4800131,24.1552,946.9431
+"Q-learning, gamma 0.99",4,6000192,30.0975,937.7517
+"Q-learning, gamma 0.99",4,7200062,35.9681,935.8641
+"Q-learning, gamma 0.99",4,8400004,42.0757,957.1066
+"Q-learning, gamma 0.99",4,9600045,47.9677,951.8931
+"Q-learning, gamma 0.99",4,10800068,54.0209,952.7521
+"Q-learning, gamma 0.99",4,12000013,63.1388,957.682
+"Q-learning, no distance to go",0,1200057,5.6778,865.6254
+"Q-learning, no distance to go",0,2400072,11.1551,899.0242
+"Q-learning, no distance to go",0,3600059,16.3971,907.4361
+"Q-learning, no distance to go",0,4800142,21.6808,902.576
+"Q-learning, no distance to go",0,6000122,27.159,918.1859
+"Q-learning, no distance to go",0,7200215,32.5206,932.1726
+"Q-learning, no distance to go",0,8400119,37.8316,930.05
+"Q-learning, no distance to go",0,9600155,44.7631,936.6141
+"Q-learning, no distance to go",0,10800143,51.7695,945.3802
+"Q-learning, no distance to go",0,12000062,57.6192,945.3395
+"Q-learning, no distance to go",1,1200161,5.5921,879.7518
+"Q-learning, no distance to go",1,2400142,11.1209,890.2363
+"Q-learning, no distance to go",1,3600039,16.5114,917.8613
+"Q-learning, no distance to go",1,4800034,21.8721,936.2093
+"Q-learning, no distance to go",1,6000135,27.2106,914.1175
+"Q-learning, no distance to go",1,7200046,32.6626,924.7797
+"Q-learning, no distance to go",1,8400113,38.0318,934.313
+"Q-learning, no distance to go",1,9600071,43.3911,931.9809
+"Q-learning, no distance to go",1,10800128,48.7288,934.2219
+"Q-learning, no distance to go",1,12000053,54.2588,929.3931
+"Q-learning, no distance to go",2,1200019,5.7549,885.9137
+"Q-learning, no distance to go",2,2400055,11.2964,872.7984
+"Q-learning, no distance to go",2,3600045,17.1872,892.2107
+"Q-learning, no distance to go",2,4800062,22.7192,917.5952
+"Q-learning, no distance to go",2,6000024,28.254,907.6071
+"Q-learning, no distance to go",2,7200071,34.4214,897.2723
+"Q-learning, no distance to go",2,8400085,43.4854,932.3889
+"Q-learning, no distance to go",2,9600037,53.0044,925.3729
+"Q-learning, no distance to go",2,10800057,61.9524,943.6213
+"Q-learning, no distance to go",2,12000070,68.0012,944.7284
+"Q-learning, no distance to go",3,1200078,5.7507,867.6757
+"Q-learning, no distance to go",3,2400076,11.219,909.7077
+"Q-learning, no distance to go",3,3600082,16.7246,907.2118
+"Q-learning, no distance to go",3,4800029,22.3676,918.1718
+"Q-learning, no distance to go",3,6000028,29.6875,923.979
+"Q-learning, no distance to go",3,7200192,38.3316,930.7356
+"Q-learning, no distance to go",3,8400053,44.4421,932.6705
+"Q-learning, no distance to go",3,9600003,50.0299,933.8355
+"Q-learning, no distance to go",3,10800019,55.2001,942.3517
+"Q-learning, no distance to go",3,12000038,60.4467,931.7728
+"Q-learning, no distance to go",4,1200023,7.5351,837.3538
+"Q-learning, no distance to go",4,2400084,14.2135,921.4805
+"Q-learning, no distance to go",4,3600212,19.7202,892.2209
+"Q-learning, no distance to go",4,4800178,26.2226,875.0453
+"Q-learning, no distance to go",4,6000084,31.4903,933.8682
+"Q-learning, no distance to go",4,7200133,37.8986,932.1237
+"Q-learning, no distance to go",4,8400014,43.836,932.6039
+"Q-learning, no distance to go",4,9600000,50.586,942.0662
+"Q-learning, no distance to go",4,10800160,57.0973,944.221
+"Q-learning, no distance to go",4,12000014,62.3172,939.5241
+"Q-learning, official starts only",0,1200120,5.8641,678.6797
+"Q-learning, official starts only",0,2400043,14.7671,870.5211
+"Q-learning, official starts only",0,3600163,20.7589,928.8513
+"Q-learning, official starts only",0,4800117,27.1141,944.0987
+"Q-learning, official starts only",0,6000098,32.9191,955.3276
+"Q-learning, official starts only",0,7200065,38.7013,956.5207
+"Q-learning, official starts only",0,8400151,44.5725,961.7965
+"Q-learning, official starts only",0,9600130,50.2924,964.655
+"Q-learning, official starts only",0,10800150,55.9176,965.2359
+"Q-learning, official starts only",0,12000050,61.5832,964.424
+"Q-learning, official starts only",1,1200016,6.539,654.1609
+"Q-learning, official starts only",1,2400044,12.3436,808.2444
+"Q-learning, official starts only",1,3600122,18.1307,940.2782
+"Q-learning, official starts only",1,4800054,24.1527,952.5124
+"Q-learning, official starts only",1,6000143,29.8956,945.9296
+"Q-learning, official starts only",1,7200145,36.271,958.0311
+"Q-learning, official starts only",1,8400012,42.0348,964.0051
+"Q-learning, official starts only",1,9600017,47.7934,959.1785
+"Q-learning, official starts only",1,10800079,55.1749,958.9041
+"Q-learning, official starts only",1,12000130,60.9336,963.0292
+"Q-learning, official starts only",2,1200087,5.6925,691.3892
+"Q-learning, official starts only",2,2400148,13.4359,858.2855
+"Q-learning, official starts only",2,3600100,20.1169,947.0355
+"Q-learning, official starts only",2,4800023,26.2702,950.6176
+"Q-learning, official starts only",2,6000061,32.0305,939.6749
+"Q-learning, official starts only",2,7200019,38.3683,956.4341
+"Q-learning, official starts only",2,8400082,44.2952,952.7977
+"Q-learning, official starts only",2,9600087,50.0209,954.691
+"Q-learning, official starts only",2,10800041,55.855,959.066
+"Q-learning, official starts only",2,12000046,62.0889,962.873
+"Q-learning, official starts only",3,1200052,5.6879,645.2221
+"Q-learning, official starts only",3,2400174,11.636,836.4392
+"Q-learning, official starts only",3,3600095,17.3235,947.6852
+"Q-learning, official starts only",3,4800042,22.993,939.824
+"Q-learning, official starts only",3,6000027,29.2743,947.4842
+"Q-learning, official starts only",3,7200058,35.1215,954.2761
+"Q-learning, official starts only",3,8400030,42.9399,949.6932
+"Q-learning, official starts only",3,9600112,48.6484,952.4222
+"Q-learning, official starts only",3,10800023,54.3187,955.293
+"Q-learning, official starts only",3,12000025,60.1344,957.4057
+"Q-learning, official starts only",4,1200039,5.6698,569.9164
+"Q-learning, official starts only",4,2400048,11.6095,874.9638
+"Q-learning, official starts only",4,3600089,17.3357,928.3791
+"Q-learning, official starts only",4,4800071,23.313,947.1445
+"Q-learning, official starts only",4,6000085,29.9586,945.2458
+"Q-learning, official starts only",4,7200037,37.0386,953.6616
+"Q-learning, official starts only",4,8400156,42.9531,963.196
+"Q-learning, official starts only",4,9600089,48.8184,962.6178
+"Q-learning, official starts only",4,10800124,54.6485,960.1827
+"Q-learning, official starts only",4,12000074,61.103,962.6172

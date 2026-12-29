@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{MacCreadyRace: Learning the Weather, Then Planning the Race}
+\author{Abdelrahman Eissa}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The final agent learns a small model of the day's thermals from exploration flights, solves it by dynamic
+programming, and flies with a belief about the strength of the thermal it is in. On the self-check courses 0--999 it
+scores \textbf{990.0} (standard error 1.6), which is \textbf{94\,\%} of the way from the baseline (903.4) to the 100\,\%
+reference (about 995). For comparison I trained a model-free agent, tabular $n$-step Q-learning, which reaches 967.2
+(70\,\%). The result I am most confident about is that the model makes learning very cheap: with the model structure
+fixed, 30 exploration flights are enough for 987.8 points, while Q-learning needs 12 million decisions for less.
+
+\section{MDP formulation}
+\subsection{State}
+\paragraph{What is missing from the readings.} The course is not Markov in the ten readings, because the strength of a
+thermal is hidden: the entry reading and the climb of each circle are noisy. The average climb is not a sufficient
+summary either, since thermals weaken towards cloud base and the first circle climbs less. The remaining history does
+not matter: in exploration data, neighbouring segments are uncorrelated in thermal presence, entry reading and moving
+air (all $|r|<0.01$).
+
+\paragraph{Planner state.} The state is $(d, h, B, m)$: kilometres to go, height, and the belief about the current
+thermal. The belief has a precision $B$ and a precision-weighted mean $m$ of the core lift $w$. Under the model of
+Section~\ref{sec:method} (Gaussian noise), $(B,m)$ is a sufficient statistic of all readings in the thermal, so the
+process is Markov in this state. Outside a thermal, $(d,h)$ suffices. Elapsed time is left out on purpose: it matters
+only through the curvature of the speed points $350\,V/V_{\text{ref}}$, which are linearised below. Grids: 100
+distances, 91 heights (20\,m), 10 precisions, 46 means, with linear interpolation in $h$, $B$ and $m$.
+
+\paragraph{Q-learning state.} The table uses 18 height bins, 10 bins of distance to go (finer near the goal, where the
+final glide is decided) and 35 situations: outside a thermal before or after circling, 7 bins of entry reading before
+the first circle, and 9 bins of average climb for each of 1, 2--3 and 4 or more circles. This gives 6300 states. It is
+only approximately Markov, because of the bins and the hidden strength.
+
+\subsection{Actions}
+Q-learning uses all six actions. The planner circles only inside thermals: segments without one hold air that moves at
+about $\pm0.4$\,m/s, and circling there sinks 0.8\,m/s on average. One circle per decision is kept (no macro-actions),
+since leaving after one or two disappointing circles turned out to be an important part of the policy
+(Section~\ref{sec:analysis}).
+
+\subsection{Reward design}
+\paragraph{What is wrong with the default.} The default reward pays height as distance at the best glide ratio, at
+every height. A circle at cloud base gains nothing and costs only $\lambda\Delta t = 1.75$ points, while a kilometre at
+best glide costs 3.7 points. With $\gamma=0.99$, circling there for ever is worth $-1.75/(1-\gamma)=-175$, which can
+beat flying on. My Q-learning agent does not circle for ever, because its state shows cloud base, but the effect remains: with the default reward and $\gamma=0.99$ it flies 3.5 useless circles at cloud base per flight and scores only 904.1. With the reward below it flies none. The default reward also counts time twice (its sum is the official score minus $\lambda t$ and a constant at a finish).
+
+\paragraph{The reward I use.} Let $T_0=1$\,h be a reference flight time and $D=100$\,km. The speed points are
+$350\cdot3600/t$ for a flight of $t$ seconds. Linearised at $T_0$, one second is worth
+$\lambda=350\cdot3600/T_0^2\approx0.097$ points, and
+\begin{equation}
+  r = \lambda\left(\tfrac{T_0}{D}\,\Delta x-\Delta t\right), \qquad
+  r_{\text{land-out}} = r + 650\,\tfrac{d_f}{D}-1000-\lambda\left(T_0\tfrac{d_f}{D}-t\right),
+\end{equation}
+with $d_f$ the distance flown. The rewards of a flight then add up to
+\begin{equation}
+  \textstyle\sum r = \text{official score} - 1000,
+\end{equation}
+exactly for land-outs, and to first order in $t-T_0$ for finishes. Height gets no reward of its own: it is worth what
+it later saves in time or in land-outs, and the agent has to learn that. The first term only spreads a constant over
+the course (a potential in $x$ \cite{ng1999}), so it does not change the optimal policy. It keeps the value nearly
+constant along the course, which helps the coarse distance bins. The planner optimises the same objective, with the time of a
+land-out approximated by the reference pace.
+Table~\ref{tab:ablation} shows the effect of the reward with everything else fixed.
+
+\subsection{Discount}
+I use $\gamma=1$. The task is episodic and the score is a plain sum. With $\gamma=0.99$ the effective horizon is about
+100 decisions, shorter than a flight, and a land-out or a gain far ahead is undervalued. For Q-learning, $\gamma=0.99$ costs 7.4 points (Table~\ref{tab:ablation}).
+
+\section{Method}\label{sec:method}
+\paragraph{Final agent: model learning and planning.} This is certainty-equivalent model-based RL (planning with a
+learned model, \cite{sutton2018}, ch.~4 and 8). All data come from training courses through the Gymnasium API.
+\begin{enumerate}
+  \item \emph{Explore.} 4000 flights from random starts (reset options $x_0$, $h_0$) with random speeds, and random
+  short and long circling, about 840\,000 decisions.
+  \item \emph{Learn the model.} Circle $k$ at height $h_k$ in a thermal of core lift $w$ climbs
+  $y_k = w\,f(h_k)\,g^{[k=0]} - c + \varepsilon_k$, and the entry reading is $e = w - c + b + \varepsilon_e$. The sink
+  $c$ is the mean climb of circles outside thermals. Expectation-maximisation fits the height profile $f$ (17 knots),
+  the first-circle factor $g$, the bias $b$, both Gaussian noises, and a free-form prior of $w$ on a grid. Cruise
+  outcomes $(\Delta h,\Delta t)$ are 25 quantile groups of the recorded data for each speed, and the thermal probability
+  is a frequency. A typical fit gives $g=0.80$, $c=0.80$\,m/s, $b\approx0$, circle noise 0.65\,m/s, entry noise 1.2\,m/s
+  and a mean lift $w$ of 2.6\,m/s. Lift falls to about 58\,\% of its maximum near 1700\,m.
+  \item \emph{Plan.} Backward value iteration over $d=1,\dots,100$ gives the value of each cruise speed and the
+  advantage of one more circle over leaving. Predicted climbs use the belief's mean and variance and a 7-point Gaussian
+  quadrature.
+  \item \emph{Fly.} The agent updates $(B,m)$ after each circle, circles while the advantage is positive, and otherwise
+  takes the best speed.
+\end{enumerate}
+Training takes about 20\,s on 4 cores. Its predicted value of the start state, 988.8, agrees with the score measured on
+validation courses, 988.6, so the model leaves out little that matters.
+
+\paragraph{Model-free comparison.} Tabular $n$-step Q-learning, $\varepsilon$-greedy ($0.2\to0.02$), step size
+$0.2\to0.002$ (both decay geometrically), $Q_0=0$. Updates run backwards at the end of a flight. The $n$-step return is
+cut at the next exploratory action and bootstraps there from $\max_a Q$, as in Watkins's Q($\lambda$), so exploratory
+mistakes are not charged to earlier decisions. Half of the flights use random starts. The budget is 12 million
+decisions, about 65\,s on one core. I wrote both agents in Python with numpy, using numba to compile the planner.
+No RL library is used.
+
+\section{Experiments}\label{sec:experiments}
+\paragraph{Setup.} Every configuration is trained with 5 seeds (0--4). Learning curves use validation courses from the
+training range ($2\,000\,000$ upwards; 300 courses during Q-learning, 1000 for the planner). All choices, such as $n=2$
+and the step sizes, were made on these courses with training seed 0. Courses 0--999 are used only to report. The
+submitted agent is planner seed 0 with 4000 flights. It was fixed in advance and is not the best of the five.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{learning_curves.pdf}
+  \caption{Learning curves on validation courses: mean over 5 seeds, band from minimum to maximum. (a)~Q-learning
+  variants. (b)~The planner, retrained from scratch for each amount of exploration data (30 to 16\,000 flights); note the
+  narrow score axis.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Ablations, one change at a time. Mean official score on courses 0--999 over 5 seeds [minimum, maximum].
+  Score\,\% uses the 100\,\% reference of 995 points. ``Finished'' is the share of flights that reach the goal.}
+  \label{tab:ablation}
+  \begin{tabular}{lrcrr}
+    \toprule
+    Configuration & Mean score & [min, max] & Score\,\% & Finished \\
+    \midrule
+    \textbf{Planner (final agent)} & 989.7 & [989.6, 989.9] & 94 & 99.2\,\% \\
+    \quad readings taken as truth (no belief) & 984.0 & [983.4, 984.6] & 88 & 98.5\,\% \\
+    \quad no height profile & 968.6 & [968.2, 968.9] & 71 & 99.5\,\% \\
+    \quad only speed 0 & 930.5 & [930.1, 930.7] & 30 & 99.5\,\% \\
+    \quad only speed 2 & 916.5 & [916.2, 916.7] & 14 & 99.8\,\% \\
+    \quad $T_0=0.7$\,h & 988.0 & [987.5, 988.6] & 92 & 98.4\,\% \\
+    \quad $T_0=1.5$\,h & 986.7 & [986.3, 986.8] & 91 & 99.4\,\% \\
+    \midrule
+    \textbf{Q-learning, 2-step (reference)} & 967.2 & [965.8, 968.6] & 70 & 98.1\,\% \\
+    \quad 1-step & 957.8 & [952.9, 961.5] & 59 & 96.0\,\% \\
+    \quad 8-step & 670.4 & [489.1, 806.6] & $-$254 & 51.8\,\% \\
+    \quad default reward & 931.9 & [927.9, 935.4] & 31 & 99.2\,\% \\
+    \quad default reward and $\gamma=0.99$ & 904.1 & [903.0, 904.8] & 1 & 99.6\,\% \\
+    \quad $\gamma=0.99$ & 959.8 & [953.9, 965.0] & 62 & 96.0\,\% \\
+    \quad no distance to go & 939.0 & [931.9, 942.7] & 39 & 97.1\,\% \\
+    \quad official starts only & 962.6 & [959.3, 964.4] & 65 & 97.2\,\% \\
+    \midrule
+    MacCready 0 + final glide (baseline) & 903.4 & & 0 & 99.8\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Amount of data.} The planner reaches 987.8 with 30 flights (about 6800 decisions) and is flat from about 1000
+flights on (Figure~\ref{fig:curves}b). One caveat: I chose the form of the model after looking at a larger exploration set of
+16\,000 flights. The curve therefore shows how much data the parameters need, not the cost of finding the structure.
+
+\paragraph{Planner ablations.} The height profile matters most of the learned parts. Taking the weighted average of
+the readings as the true strength, without prior or uncertainty, costs about 6 points, because the agent then falls for
+optimistic readings. Restricting the agent to a single speed is the most expensive change. The
+time weight is forgiving: wrong reference times of 0.7\,h and 1.5\,h cost 2 to 3 points.
+
+\paragraph{Q-learning ablations.} The reward matters most among the design choices of the MDP: the default reward costs 35 points with $\gamma=1$ and 63 with $\gamma=0.99$. Leaving out the distance to go costs 28 points, because the agent can no longer time its final glide. Two-step returns beat one-step returns by 9 points, but 8-step returns fail (Section~\ref{sec:analysis}). Random starts help by 5 points.
+
+\section{Analysis}\label{sec:analysis}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{policy.pdf}
+  \caption{The learned policy. (a)~Entry reading needed to start circling, and expected climb needed to go on after about
+  six circles, 70\,km before the goal. (b)~Best cruise speed between thermals.}
+  \label{fig:policy}
+\end{figure}
+
+\paragraph{What the agent does.} It cruises mostly at settings 2 (60\,\% of cruise decisions) and 1 (27\,\%). It meets
+17.8 thermals per flight and circles in 7.7 of them. Far from the goal ($>40$\,km) it stops in every thermal it meets below 600\,m, in 78\,\%
+between 600 and 1000\,m, in 31\,\% between 1000 and 1400\,m, and in 3.5\,\% above that. This is MacCready's rule with a
+ring that depends on height: the climb it demands rises with height (Figure~\ref{fig:policy}a), and it slows down when
+low (Figure~\ref{fig:policy}b), as Cochrane's analysis predicts \cite{cochrane1999}. A quarter of its stops last one or
+two circles: it samples a thermal and leaves if the climb disappoints. When it stays for at least five circles, it leaves at a median height of
+about 1260\,m, far below cloud base at 1800\,m, because the lift weakens with height. The baseline leaves at 1670\,m.
+
+\paragraph{Where the points come from.} The agent finishes in 61.3 minutes on average, the baseline in 82.7. Both circle
+for about 19 to 20 minutes, so almost all of the gain is faster cruising, paid for with better climbs. The final
+glide adds a little: the agent crosses the line with 35\,m of height left on average, the baseline with 177\,m.
+
+\paragraph{Where it loses points.} It lands out on 7 of 1000 courses (the baseline on 2), at 445 points on average, which
+costs about 4 points of the mean. This is a price it accepts: a more careful agent would fly slower on all other courses.
+The other gap to the 100\,\% reference is information: the reference knows the thermal's strength, while the agent spends
+circles to find out.
+
+\paragraph{What did not work.} Long $n$-step returns failed in Q-learning: with $n=8$ the seeds spread from 489 to 807 points and only 52\,\% of the flights finish. My explanation, which I did not test separately, is the interplay with $Q_0=0$. Most returns are negative, so $Q_0=0$ is optimistic and drives exploration. Long returns carry the large land-out losses to many decisions at once and destroy this optimism before the agent has learned to climb. The default reward's loss with $\gamma=1$ is also not mainly a wrong objective: counting time twice corresponds to $T_0\approx0.7$\,h, which costs the planner only 1.7 points. The rest is probably harder learning, since values under the default reward change strongly along the course and the distance bins are coarse. Finally, more data does not help the planner any more, so a better agent would need a better plan, for example one that includes elapsed time.
+
+\section{Reproducibility}
+\begin{verbatim}
+export MACCREADY_KIT=/path/to/maccready_race_kit_0.5.0
+pip install -r code/requirements.txt         # numba, matplotlib
+python code/train.py --seed 0                # final agent, about 20 s
+python code/experiments.py planner           # planner rows and curves
+python code/experiments.py qlearning         # Q-learning rows and curves
+python code/analyse.py && python code/plots.py
+cd $MACCREADY_KIT
+python evaluate_agent.py /path/to/agent/agent.py --seeds 0-999
+\end{verbatim}
+Versions: kit 0.5.0, Python 3.12, numpy 2.5.5, gymnasium 1.1.1, numba 0.68.1, Linux x86\_64, 4 CPU cores. The two
+experiment commands took about 25 minutes together. The expected output of the last command is a mean score of 990.0
+with no fallback decisions, timeouts or crashes. The agent uses only numpy and is deterministic. In
+\texttt{logs/training.csv}, the curves of Figure~\ref{fig:curves} are the runs \texttt{Q-learning}, \texttt{Q-learning,
+1-step}, \texttt{Q-learning, 8-step}, \texttt{Q-learning, default reward, gamma 0.99} and \texttt{planner} (one row per
+amount of data). The scores of Table~\ref{tab:ablation} are in \texttt{logs/final.csv}. Code:
+\url{https://github.com/Abdelrahman-Eissa1/glider-racing-rl}.
+
+\begin{thebibliography}{9}
+\bibitem{sutton2018} R.\,S.~Sutton and A.\,G.~Barto. \emph{Reinforcement Learning: An Introduction}.
+  2nd edition, MIT Press, 2018.
+\bibitem{cochrane1999} J.\,H.~Cochrane. MacCready Theory with Uncertain Lift and Limited Altitude.
+  \emph{Technical Soaring} 23(3), 1999, pp.~88--96.
+\bibitem{ng1999} A.\,Y.~Ng, D.~Harada and S.~Russell. Policy Invariance under Reward Transformations: Theory and
+  Application to Reward Shaping. \emph{ICML}, 1999, pp.~278--287.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Contribution statement}
+\begin{itemize}
+  \item Abdelrahman Eissa: the only team member, responsible for the whole submission. The work was done with an AI
+  assistant, as stated below.
+\end{itemize}
+
+\section{AI statement}
+I used an AI assistant for this project. It wrote the code, ran the experiments and drafted the report. Its results were
+checked with the kit's own evaluator and by repeating the experiments with five seeds.
+
+\end{document}
